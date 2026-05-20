@@ -22,12 +22,15 @@ Learned image compression methods have attracted great research interest and exh
 
 Clone this repository:
 ```bash
-git clone https://github.com/LabShuHangGU/DCAE.git
+git clone https://github.com/CVL-UESTC/DCAE.git
 ```
 
-Install required packages:
+Create a local environment and install pinned dependencies:
 ```bash
-pip install compressai tensorboard thop timm
+python3 -m venv .venv
+source .venv/bin/activate
+pip install --upgrade pip setuptools wheel
+pip install -r requirements.txt
 ```
 
 ### Datasets
@@ -41,7 +44,7 @@ A training script for reference is provided in `train.py`.
 ```bash
 CUDA_VISIBLE_DEVICES='0' python -u ./train.py -d [path of training dataset] \
     -lr 1e-4 --cuda --epochs 50 --lr_epoch 46 --batch-size 8 \
-    --save_path [path for storing the checkpoints] --save \
+    --save_path outputs --save --wandb-project DCAE-GRaDE --wandb-mode online \
     --checkpoint [path of the pretrained checkpoint]
 ```
 
@@ -51,7 +54,7 @@ The script supports distributed training as well:
 CUDA_VISIBLE_DEVICES='0, 1' python -m torch.distributed.launch --nproc_per_node=[the number of nodes] \
 	--master_port=29506 ./train.py -d [path of training dataset] \
     -lr 1e-4 --cuda --epochs 50 --lr_epoch 46 --batch-size 8 \
-    --save_path [path for storing the checkpoints] --save \
+    --save_path outputs --save --wandb-project DCAE-GRaDE --wandb-mode online \
     --checkpoint [path of the pretrained checkpoint]
 ```
 

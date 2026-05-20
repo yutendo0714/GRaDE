@@ -1,0 +1,12 @@
+pretrained/
+.venv/
+__pycache__/
+*.py[cod]
+
+wandb/
+outputs/
+results/
+runs/
+checkpoints/
+
+prompt.txt
